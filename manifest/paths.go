@@ -32,3 +32,10 @@ func safeRelativePath(value string) bool {
 func isHTTPURL(value string) bool {
 	return strings.HasPrefix(value, "https://") || strings.HasPrefix(value, "http://")
 }
+
+// isConnectSource 判断是否为可写入 CSP connect-src 的 http(s)/ws(s) 来源。
+func isConnectSource(value string) bool {
+	return isHTTPURL(value) ||
+		strings.HasPrefix(value, "wss://") ||
+		strings.HasPrefix(value, "ws://")
+}

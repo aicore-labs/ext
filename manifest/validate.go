@@ -325,7 +325,7 @@ func (m Manifest) validatePermissions(add func(string, ...any)) {
 		add("permissions.storage must be process or host")
 	}
 	for _, origin := range m.Permissions.Network {
-		if !isHTTPURL(origin) {
+		if !isConnectSource(origin) {
 			add("permissions.network contains invalid origin %q", origin)
 		}
 	}

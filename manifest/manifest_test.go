@@ -292,6 +292,19 @@ func TestValidateTableDriven(t *testing.T) {
 			wantErr: "permissions.storage",
 		},
 		{
+			name: "permissions network accepts websocket origins",
+			mutate: func(m *Manifest) {
+				m.Permissions.Network = []string{"ws://127.0.0.1:*", "wss://stream.example.com"}
+			},
+		},
+		{
+			name: "permissions network rejects unsupported scheme",
+			mutate: func(m *Manifest) {
+				m.Permissions.Network = []string{"ftp://example.com"}
+			},
+			wantErr: "permissions.network",
+		},
+		{
 			name: "settings duplicate key",
 			mutate: func(m *Manifest) {
 				m.Settings = []Setting{
